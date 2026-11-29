@@ -36,17 +36,40 @@ The following tasks were completed:
 9. Corrected invalid quantities and sales values.
 10. Validated the cleaned dataset.
 
-## Final Results
+## Initial Cleaning Results
 
-- **Original records:** 1,015
-- **Final records:** 990
-- **Columns:** 8
-- **Duplicate rows remaining:** 0
-- **Missing values remaining:** 0
-- **Invalid dates remaining:** 0
-- **Negative quantities remaining:** 0
-- **Negative sales remaining:** 0
-- **Incorrect sales records:** 0
+- Original records: 1,015
+- Final records: 990
+- Columns: 8
+- Duplicate rows remaining: 0
+- Missing values remaining: 0
+- Invalid dates remaining: 0
+- Negative quantities remaining: 0
+- Negative sales remaining: 0
+- Incorrect sales records: 0
+
+## Advanced Data Quality Assessment
+
+A second phase of the project focused on deeper data quality validation.
+
+- **Duplicate investigation:** Checked duplicate customer IDs, order IDs, and combinations of customer ID, order date, and product. Repeated customer IDs were treated as legitimate transactions.
+- **Outlier detection:** Applied the IQR method to sales and quantity.
+- **Sales outlier investigation:** Investigated 24 potential sales outliers. All were legitimate Laptop transactions and were retained.
+- **Quantity validation:** No potential quantity outliers were detected.
+- **Categorical validation:** Verified product, region, and status values against expected categories.
+- **Visualization:** Created a Matplotlib boxplot to visually inspect the sales distribution.
+
+### Advanced Data Quality Results
+
+- Records assessed: 990
+- Missing values: 0
+- Duplicate rows: 0
+- Duplicate order IDs: 0
+- Invalid categorical values: 0
+- Sales outliers: 24 (investigated and retained)
+- Quantity outliers: 0
+
+No additional corrections or removals were required during the advanced data quality assessment.
 
 ## Project Structure
 
@@ -60,7 +83,9 @@ cleantrack/
 │       └── clean_orders.csv
 │
 ├── notebooks/
-│   └── data_cleaning.ipynb
+│   ├── data_cleaning.ipynb
+│   └── _advanced_quality/
+│       └── advanced_quality.ipynb
 │
 ├── src/
 ├── README.md
@@ -71,6 +96,7 @@ cleantrack/
 
 - Python
 - Pandas
+- Matplotlib
 - Jupyter Notebook
 
 ## How to Run
@@ -82,17 +108,23 @@ cleantrack/
 pip install -r requirements.txt
 ```
 
-3. Open the notebook:
+3. Open Jupyter Notebook:
 
 ```bash
 jupyter notebook
 ```
 
-4. Run `notebooks/data_cleaning.ipynb` from top to bottom.
+4. Run the notebooks in order:
+   - `notebooks/data_cleaning.ipynb`
+   - `notebooks/_advanced_quality/advanced_quality.ipynb`
 
 ## Current Status
 
-The initial data cleaning stage is complete. I plan to expand this project by exploring additional data cleaning techniques and improving the workflow as I learn more.
+The initial data cleaning and advanced data quality assessment phases are complete. The resulting dataset is clean and validated for the issues examined in this project.
+
+## Future Work
+
+The next step is to use the cleaned dataset for exploratory data analysis in a separate project.
 
 ---
 
