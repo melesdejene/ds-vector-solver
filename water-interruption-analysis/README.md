@@ -1,30 +1,70 @@
-## Phase 1 — Understanding and Cleaning the Survey Data
+﻿# Addis Ababa Water Interruption Analysis (2020)
 
-Today, I started working with the questionnaire responses collected for MilestoneGuard. Before jumping into visualizations or drawing conclusions, I wanted to understand the dataset, check its quality, and make sure the responses were properly prepared for analysis.
+## Project Overview
 
-### What I worked on
+This project examines household-level water service interruptions across six sub-cities of Addis Ababa, Ethiopia. It uses observations collected during the dry season (May 2020) and wet season (August 2020).
 
-- Explored the dataset to understand its structure, columns, and data types.
-- Checked for missing values and duplicate records.
-- Investigated the multiple-choice questions, especially those where respondents selected more than one option.
-- Counted individual selections without accidentally splitting answer choices that contained commas.
-- Reviewed the open-ended suggestions to identify recurring ideas and possible features for MilestoneGuard.
+The analysis converts colour-coded hourly observations in the original Excel workbook into a structured dataset suitable for data analysis.
 
-### A few things I found
+## Dataset
 
-- The survey contains **151 responses**.
-- No duplicate rows were found.
-- Questions 1–9 had no missing responses.
-- Question 10 was optional, and 36 students shared additional suggestions.
-- Students showed interest in features such as fair task distribution, progress tracking, deadline reminders, contribution tracking, and better file management.
+The dataset was obtained from the University of Oxford REACH research project.
 
-One important thing I learned during cleaning was that splitting responses by commas is not always reliable. Some answer choices already contained commas, so I used complete-option matching to count selections accurately.
+- Source: https://ora.ox.ac.uk/objects/uuid:72b9aa27-0d04-45af-8717-7cb62a6bc2df
+- Study location: Addis Ababa, Ethiopia
+- Seasons: Dry season and wet season
+- Coverage: 30 household records per season across six sub-cities
+- Observation period represented in the workbook: 10 days per season, with 240 hourly observations per household
 
-### Files prepared
+## Data Processing
 
-- `milestoneguard_survey_cleaned.csv`
-- `q10_thematic_analysis.csv`
+The original workbook stores hourly observations using cell background colours rather than ordinary cell values.
 
-### What's next?
+The workbook Notes sheet identifies the categories:
 
-With the initial cleaning complete, I'm ready to move into Exploratory Data Analysis (EDA). The next step is to visualize the responses, compare student preferences, and identify which problems MilestoneGuard should prioritize addressing.
+- Black: Interruption
+- Blue: Daytime
+- Green: Nighttime
+
+Processing included workbook inspection, colour-based extraction, metadata completion, validation, and CSV export.
+
+## Processed Dataset
+
+- 14,400 observations
+- 7 columns
+- 2 seasons
+- 60 household-season records
+- 3 observation categories
+
+### Observation Counts
+
+| Observation | Count |
+|---|---:|
+| Interruption | 6,214 |
+| Daytime | 4,288 |
+| Nighttime | 3,898 |
+| **Total** | **14,400** |
+
+Validation confirmed no missing values or duplicate rows.
+
+## Important Data Limitation
+
+Although the workbook Notes sheet identifies the wet season as August 2020, the hourly column headers in both seasonal sheets contain timestamps from May 4 to May 13, 2020.
+
+The original timestamps have been preserved. The wet-season dates should be interpreted cautiously until this discrepancy is verified with the data source.
+
+## Project Structure
+
+- `data/raw/addis_ababa_water_interruption_2020.xlsx`
+- `data/processed/addis_ababa_water_interruption_cleaned.csv`
+- `notebooks/01_data_understanding_cleaning.ipynb`
+
+## Tools
+
+Python, pandas, openpyxl, and Jupyter Notebook.
+
+## Current Phase
+
+**Phase 1: Data Understanding and Cleaning**
+
+The next phase will focus on exploratory data analysis, including seasonal comparisons, interruption patterns, and differences across sub-cities.
